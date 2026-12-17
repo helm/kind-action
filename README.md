@@ -85,6 +85,7 @@ For more information on inputs, see the [API Documentation](https://developer.gi
 - `registry_port`: The local port used to bind the registry (default: `5000`)
 - `registry_enable_delete`: Enable delete operations on the registry (default: `false`)
 - `install_only`: Skips cluster creation, only install kind (default: `false`)
+- `cleanup`: Run post-job cleanup (default: `true`). Set `cleanup: false` on disposable runners to skip teardown. On persistent runners, the cluster, registry and any cloud provider files remain until you remove them.
 - `ignore_failed_clean`: Whether to ignore the post delete cluster action failing (default: `false`)
 - `cloud_provider`: Whether to use cloud provider loadbalancer (default: `false`)
 
