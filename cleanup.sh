@@ -22,6 +22,11 @@ DEFAULT_CLUSTER_NAME=chart-testing
 DEFAULT_REGISTRY_NAME=kind-registry
 
 main() {
+    if [[ "${INPUT_CLEANUP:-true}" == false ]]; then
+        echo "Skipping post-job cleanup"
+        return 0
+    fi
+
     args=(--name "${INPUT_CLUSTER_NAME:-$DEFAULT_CLUSTER_NAME}")
     registry_args=("${INPUT_REGISTRY_NAME:-$DEFAULT_REGISTRY_NAME}")
 

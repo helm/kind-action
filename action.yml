@@ -61,6 +61,10 @@ inputs:
     description: "Skips cluster creation, only install kind (default: false)"
     default: "false"
     required: false
+  cleanup:
+    description: "Remove the cluster and registry after the job (default: true)"
+    default: "true"
+    required: false
   ignore_failed_clean:
     description: "Whether to ignore the post-delete the cluster (default: false)"
     default: "false"
