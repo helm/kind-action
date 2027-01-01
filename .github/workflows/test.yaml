@@ -159,6 +159,15 @@ jobs:
         run: |
           [[ $(kind get clusters | wc -l) -eq 0 ]]
 
+      - name: Check install-only cleanup without Docker
+        run: |
+          tools=$(mktemp -d)
+          trap 'rm -rf "$tools"' EXIT
+          ln -s "$(command -v bash)" "$tools/bash"
+          ln -s "$(command -v uname)" "$tools/uname"
+          env -i PATH="$tools" INPUT_INSTALL_ONLY=true INPUT_REGISTRY=false \
+            INPUT_IGNORE_FAILED_CLEAN=false "$(command -v node)" cleanup.js
+
   test-with-custom-kind-version:
     runs-on: ubuntu-latest
 

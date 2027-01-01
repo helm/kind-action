@@ -32,9 +32,8 @@ main() {
         rm -f cloud-provider-kind_*_checksums.txt || true
     fi
 
-    # The registry container is only ever created on Linux (registry.sh is
-    # Linux-only), so only attempt to remove it there.
-    if [[ "$(uname -s)" == "Linux" ]]; then
+    # Only remove the registry when requested on Linux, as in main.sh.
+    if [[ "${INPUT_REGISTRY:-false}" == true ]] && [[ "$(uname -s)" == "Linux" ]]; then
         docker rm -f "${registry_args[@]}" || "${INPUT_IGNORE_FAILED_CLEAN}"
     fi
 
